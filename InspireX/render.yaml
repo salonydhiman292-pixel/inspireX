@@ -1,0 +1,15 @@
+services:
+  # ---------- BACKEND (serves both API and frontend) ----------
+  - type: web
+    name: inspirex-backend
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: NODE_ENV
+        value: "production"
+      # Note: FRONTEND_ORIGIN will use RENDER_EXTERNAL_URL automatically
+      # or set it manually in Render dashboard to your service URL after deployment
